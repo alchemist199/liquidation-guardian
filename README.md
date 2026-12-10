@@ -108,4 +108,15 @@ Funding: SepETH from a public faucet; lREACT by sending SepETH to the Reactive f
 
 Deployed 15 Nov 2026. DoraHacks build: https://dorahacks.io/build/51164
 
+## Limits
+
+- Testnet only. The contracts use mock tokens and an owner-set mock price
+  feed, no real funds, no mainnet.
+- The reactive contract only fires on `PriceUpdated` events from the
+  mock feed, it does not watch real Chainlink feeds.
+- A rescue tops up at most the reserve the Guardian holds, and each
+  position has a 60 second cooldown between rescues.
+- `rescue()` re-checks the health factor on chain and no-ops when the
+  position is already healthy or the reserve is empty.
+
 License: MIT
